@@ -60,11 +60,11 @@ UFW's default `deny incoming` and `deny routed` policies block DHCP and routing 
 # Allow all input from the virtual bridge (DHCP, DNS, etc.)
 sudo ufw allow in on virbr0
 
-# Allow routing from VM to internet (replace wlan0 with your interface)
-sudo ufw route allow in on virbr0 out on wlan0
+# Allow routing from VM to internet via your default interface (e.g. wlp0s20f3, not always wlan0)
+sudo ufw route allow in on virbr0 out on "$(ip route show default | awk '{print $5; exit}')"
 ```
 
-Without this, VMs will fail to get an IP address via DHCP.
+Without the first rule, VMs will fail to get an IP address via DHCP. Without the second, ping works (UFW allows forwarded ICMP) but TCP connections like `git clone` or HTTPS fail.
 
 ## 5. Creating a Kali Linux VM
 
