@@ -77,7 +77,7 @@ Download the **pre-built QEMU image** (`.7z` archive) from [kali.org/get-kali](h
 
 ```bash
 # Extract the QCOW2 image (requires p7zip)
-7z x ~/Downloads/kali-linux-*-qemu-amd64.7z -o ~/Downloads/kali-fresh
+7z x ~/Downloads/kali-linux-*-qemu-amd64.7z -o"$HOME/Downloads/kali-fresh"
 
 # Move it to the libvirt images pool
 sudo mv ~/Downloads/kali-fresh/*.qcow2 /var/lib/libvirt/images/
