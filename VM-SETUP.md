@@ -76,13 +76,9 @@ Recommended specs (for a host with 8 threads / 32GB RAM):
 Download the **pre-built QEMU image** (`.7z` archive) from [kali.org/get-kali](https://www.kali.org/get-kali/#kali-virtual-machines) — choose the **QEMU** option. Then extract and import it:
 
 ```bash
-# Extract the QCOW2 image (requires p7zip)
-7z x ~/Downloads/kali-linux-*-qemu-amd64.7z -o"$HOME/Downloads/kali-fresh"
-
-# Move it to the libvirt images pool
-sudo mv ~/Downloads/kali-fresh/*.qcow2 /var/lib/libvirt/images/
+# Extract the QCOW2 image straight into the libvirt images pool (requires p7zip)
+sudo 7z x ~/Downloads/kali-linux-*-qemu-amd64.7z -o/var/lib/libvirt/images
 sudo chown libvirt-qemu:libvirt-qemu /var/lib/libvirt/images/kali-*.qcow2
-rm -rf ~/Downloads/kali-fresh
 ```
 
 Then create the VM in virt-manager:
